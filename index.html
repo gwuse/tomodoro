@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Pomodoro</title>
+		<title>Tomodoro</title>
 		<link rel="stylesheet" href="./index.css" />
 		<link rel="apple-touch-icon" sizes="180x180" href="./icons/appletouch.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon.png" />
@@ -12,16 +12,16 @@
 		<meta name="theme-color" id="theme-meta" content="#222233" />
 	</head>
 	<body>
-		<button id="menubtn" title="Open Settings"></button>
+		<button id="menubtn" title="Open Settings" data-i18n-title="openSettings" aria-label="Open Settings"></button>
 		<div id="taskswitcher">
-			<button id="statbtn" title="View Statistics">
+			<button id="statbtn" title="View Statistics" data-i18n-title="viewStats" aria-label="View Statistics">
 				<span id="statline1"></span>
 				<span id="statline2"></span>
 				<span id="statline3"></span>
 			</button>
-			<select name="task" id="task-select" title="Switch Task"></select>
-			<div id="no-task-title" title="No Task Found">Tomodoro</div>
-			<button id="managetaskbtn" title="Manage Task">
+			<select name="task" id="task-select" title="Switch Task" data-i18n-title="switchTask"></select>
+			<div id="no-task-title" title="Tomodoro">Tomodoro</div>
+			<button id="managetaskbtn" title="Manage Tasks" data-i18n-title="manageTask" aria-label="Manage Tasks">
 				<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
 					<path
 						d="M6 34.5V42h7.5l22.13-22.13-7.5-7.5L6 34.5zm35.41-20.41c.78-.78.78-2.05 0-2.83l-4.67-4.67c-.78-.78-2.05-.78-2.83 0l-3.66 3.66 7.5 7.5 3.66-3.66z"
@@ -29,27 +29,42 @@
 				</svg>
 			</button>
 		</div>
-		<button id="popupbtn" title="Toggle PIP Mode">
-			<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-				<path
-					d="M38 14H22v12h16V14zm4-8H6c-2.21 0-4 1.79-4 4v28c0 2.21 1.79 3.96 4 3.96h36c2.21 0 4-1.76 4-3.96V10c0-2.21-1.79-4-4-4zm0 32.03H6V9.97h36v28.06z"
-				/>
-			</svg>
-		</button>
-		<main id="main">
-			<div id="timer" class="t-focus">
-				<svg id="ring" viewbox="0 0 100 100">
-					<circle id="secondary" cx="50" cy="50" r="48" fill="none" />
-					<circle id="progress" cx="50" cy="50" r="48" fill="none" pathlength="100" />
+		<div id="top-actions">
+			<button id="lang-btn" class="top-chip-btn" title="Switch Language" data-i18n-title="toggleLang">中文</button>
+			<button id="zen-btn" title="Toggle Focus Mode (F)" data-i18n-title="toggleZen" aria-label="Focus Mode">
+				<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+					<path d="M14 28h-4v10h10v-4h-6v-6zm-4-8h4v-6h6v-4H10v10zm24 14h-6v4h10V28h-4v6zm-6-24v4h6v6h4V10H28z" />
 				</svg>
-				<div id="time"></div>
+			</button>
+			<button id="popupbtn" title="Toggle PIP Mode" data-i18n-title="togglePip" aria-label="Toggle PIP Mode">
+				<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+					<path
+						d="M38 14H22v12h16V14zm4-8H6c-2.21 0-4 1.79-4 4v28c0 2.21 1.79 3.96 4 3.96h36c2.21 0 4-1.76 4-3.96V10c0-2.21-1.79-4-4-4zm0 32.03H6V9.97h36v28.06z"
+					/>
+				</svg>
+			</button>
+		</div>
+		<main id="main">
+			<div id="preset-bar" aria-label="Pomodoro Presets">
+				<button class="preset-pill" data-preset="classic" data-i18n="presetClassic">Classic 25/5</button>
+				<button class="preset-pill" data-preset="deep" data-i18n="presetDeep">Deep 50/10</button>
+				<button class="preset-pill" data-preset="sprint" data-i18n="presetSprint">Sprint 15/3</button>
+				<button class="preset-pill" data-preset="study" data-i18n="presetStudy">Study 45/10</button>
+			</div>
+			<div id="goal-pill" title="Today Focus Progress"></div>
+			<div id="timer" class="t-focus">
+				<svg id="ring" viewBox="0 0 100 100">
+					<circle id="secondary" cx="50" cy="50" r="48" fill="none" />
+					<circle id="progress" cx="50" cy="50" r="48" fill="none" pathLength="100" />
+				</svg>
+				<div id="time">25:00</div>
 
 				<div id="status">
-					<span id="s-focus">FOCUS</span>
-					<span id="s-short">SHORT BREAK</span>
-					<span id="s-long">LONG BREAK</span>
+					<span id="s-focus" data-i18n="statusFocus">FOCUS</span>
+					<span id="s-short" data-i18n="statusShort">SHORT BREAK</span>
+					<span id="s-long" data-i18n="statusLong">LONG BREAK</span>
 				</div>
-				<button id="pauseplay" class="paused" title="Start Timer">
+				<button id="pauseplay" class="paused" title="Start Timer" data-i18n-title="startTimer">
 					<svg id="playing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
 						<path
 							d="M18 32h4V16h-4v16zm6-28C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 36c-8.82 0-16-7.18-16-16S15.18 8 24 8s16 7.18 16 16-7.18 16-16 16zm2-8h4V16h-4v16z"
@@ -62,501 +77,356 @@
 					</svg>
 				</button>
 			</div>
-			<button id="resetround" title="Reset Current Timer">
+			<input
+				type="text"
+				id="session-note"
+				maxlength="80"
+				placeholder="Current focus goal or micro-note (optional)..."
+				data-i18n-placeholder="sessionNotePlaceholder"
+			/>
+			<div id="shortcut-hint" data-i18n="shortcutHint">Space Start/Pause · N Next · R Reset · M Mute · P PiP · F Zen</div>
+			<button id="resetround" title="Reset Current Timer" data-i18n-title="resetRound">
 				<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
 					<path d="M12 12h4v24h-4zm7 12l17 12V12z" />
 				</svg>
 			</button>
-			<div id="roundno" title="Number of Focus Rounds"></div>
+			<div id="roundno" title="Number of Focus Rounds" data-i18n-title="focusRoundsTitle"></div>
 			<div id="slider-container">
 				<div id="slider-overlay" class="disabled">
 					<span id="volume-value">80</span>
-					<input type="range" orient="vertical" id="volume-slider" min="0" max="100" step="1" value="80" />
+					<input type="range" id="volume-slider" min="0" max="100" step="1" value="80" aria-label="Volume" />
 				</div>
-				<button id="volume-button" title="Adjust White Noise Volume">
+				<button id="volume-button" title="Adjust White Noise Volume" data-i18n-title="adjustVolume">
 					<svg id="volume-icon" class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
 						<path
 							d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z"
 						/>
 					</svg>
-					<svg
-						id="volume-muted-icon"
-						class="svg-icon"
-						xmlns="http://www.w3.org/2000/svg"
-						viewBox="0 -960 960 960"
-					>
+					<svg id="volume-muted-icon" class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
 						<path
-							xmlns="http://www.w3.org/2000/svg"
 							d="M792-56 671-177q-25 16-53 27.5T560-131v-82q14-5 27.5-10t25.5-12L480-368v208L280-360H120v-240h128L56-792l56-56 736 736-56 56Zm-8-232-58-58q17-31 25.5-65t8.5-70q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 53-14.5 102T784-288ZM650-422l-90-90v-130q47 22 73.5 66t26.5 96q0 15-2.5 29.5T650-422ZM480-592 376-696l104-104v208Zm-80 238v-94l-72-72H200v80h114l86 86Zm-36-130Z"
 						/>
 					</svg>
 				</button>
 			</div>
-			<button id="next" title="Next Round">
+			<button id="next" title="Next Round" data-i18n-title="nextRound">
 				<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
 					<path d="M12 36l17-12-17-12v24zm20-24v24h4V12h-4z" />
 				</svg>
 			</button>
 		</main>
 		<div id="menu" class="scrollbar">
-			<div class="menu-title">Tomodoro</div>
+			<div class="menu-title" data-i18n="appTitle">Tomodoro</div>
 			<div class="content">
 				<section class="section">
-					<h2>Timer</h2>
+					<h2 data-i18n="secTimer">Timer & Presets</h2>
 					<div class="setting">
-						<label for="focus-input">Focus: <span></span></label>
+						<label for="focus-input" data-i18n="lblFocus">Focus:</label>
 						<div class="input-holder">
 							<button class="ibtn" id="focus-dec">-</button>
 							<input type="number" name="focus-input" id="focus-input" min="1" max="180" />
 							<button class="ibtn" id="focus-inc">+</button>
-							minutes
+							<span data-i18n="unitMinutes">minutes</span>
 						</div>
 					</div>
 					<div class="setting">
-						<label for="short-input">Short Break: <span></span></label>
+						<label for="short-input" data-i18n="lblShort">Short Break:</label>
 						<div class="input-holder">
 							<button class="ibtn" id="short-dec">-</button>
 							<input type="number" name="short-input" id="short-input" min="1" max="180" />
 							<button class="ibtn" id="short-inc">+</button>
-							minutes
+							<span data-i18n="unitMinutes">minutes</span>
 						</div>
 					</div>
 					<div class="setting">
-						<label for="long-input">Long Break: <span></span></label>
+						<label for="long-input" data-i18n="lblLong">Long Break:</label>
 						<div class="input-holder">
 							<button class="ibtn" id="long-dec">-</button>
 							<input type="number" name="long-input" id="long-input" min="1" max="180" />
 							<button class="ibtn" id="long-inc">+</button>
-							minutes
+							<span data-i18n="unitMinutes">minutes</span>
 						</div>
 					</div>
 					<div class="setting">
-						<label for="rounds-input">Rounds</label>
-						<br />
-						Number of focus sessions between long breaks.
+						<label for="rounds-input" data-i18n="lblRounds">Rounds:</label>
+						<div class="setting-desc" data-i18n="descRounds">Number of focus sessions before a long break.</div>
 						<div class="input-holder">
 							<button class="ibtn" id="rounds-dec">-</button>
 							<input type="number" name="rounds-input" id="rounds-input" min="1" max="18" />
 							<button class="ibtn" id="rounds-inc">+</button>
-							rounds
+							<span data-i18n="unitRounds">rounds</span>
+						</div>
+					</div>
+					<div class="setting">
+						<label for="goal-input" data-i18n="lblDailyGoal">Daily Focus Goal:</label>
+						<div class="input-holder">
+							<button class="ibtn" id="goal-dec">-</button>
+							<input type="number" name="goal-input" id="goal-input" min="10" max="720" step="10" />
+							<button class="ibtn" id="goal-inc">+</button>
+							<span data-i18n="unitMinutes">minutes</span>
 						</div>
 					</div>
 				</section>
 				<section class="section">
-					<h2>Appearance</h2>
+					<h2 data-i18n="secAppearance">Appearance</h2>
 					<div class="setting">
-						<label for="theme-select">Theme:</label>
+						<label for="lang-select" data-i18n="lblLanguage">Language:</label>
+						<select name="lang" id="lang-select" title="Language">
+							<option value="zh-CN">简体中文</option>
+							<option value="en">English</option>
+						</select>
+					</div>
+					<div class="setting">
+						<label for="theme-select" data-i18n="lblTheme">Theme:</label>
 						<select name="theme" id="theme-select" title="Theme">
-							<option value="dark" id="t-dark" selected>Dark</option>
-							<option value="black" id="t-black">Black</option>
-							<option value="light" id="t-light">Light</option>
-							<option value="white" id="t-white">White</option>
+							<option value="dark" id="t-dark" data-i18n="themeDark" selected>Dark</option>
+							<option value="black" id="t-black" data-i18n="themeBlack">AMOLED Black</option>
+							<option value="light" id="t-light" data-i18n="themeLight">Light</option>
+							<option value="white" id="t-white" data-i18n="themeWhite">Pure White</option>
+							<option value="warm" id="t-warm" data-i18n="themeWarm">Warm Paper</option>
+							<option value="forest" id="t-forest" data-i18n="themeForest">Forest Night</option>
 						</select>
 					</div>
 					<div class="setting" id="accents">
-						<h3>Accent Color:</h3>
+						<h3 data-i18n="lblAccent">Accent Color:</h3>
 						<div id="colors"></div>
 					</div>
+					<div class="setting custom-accent-row">
+						<label for="custom-accent-picker" data-i18n="lblCustomAccent">Custom Accent:</label>
+						<input type="color" id="custom-accent-picker" value="#b2b2ff" />
+						<button type="button" id="reset-custom-accent" class="mini-btn" data-i18n="btnResetAccent">Reset</button>
+					</div>
 				</section>
 				<section class="section">
-					<h2>Sounds & Notifications</h2>
+					<h2 data-i18n="secSounds">Sounds & Notifications</h2>
 					<div class="setting">
-						<label for="notif-select">Notifications:</label>
+						<label for="notif-select" data-i18n="lblNotif">Notifications:</label>
 						<select name="notif" id="notif-select" title="Notification Type">
-							<option value="enabled">Enabled</option>
-							<option value="silent">Silent</option>
-							<option value="disabled">Disabled</option>
+							<option value="enabled" data-i18n="notifEnabled">Enabled</option>
+							<option value="silent" data-i18n="notifSilent">Silent</option>
+							<option value="disabled" data-i18n="notifDisabled">Disabled</option>
 						</select>
-						<br /><br />
-						Make sure that your browser allows notifications from this site.
+						<div class="setting-desc" data-i18n="descNotif">Make sure that your browser allows notifications from this site.</div>
 					</div>
 					<div class="setting">
-						<label for="audio-select">White Noise:</label>
-						<select name="audio" id="audio-select" title="Notification Type">
-							<option value="disabled" selected>Disabled</option>
-							<option value="noise">Enabled</option>
+						<label for="audio-select" data-i18n="lblAmbient">Focus Sound:</label>
+						<select name="audio" id="audio-select" title="Ambient Sound">
+							<option value="disabled" data-i18n="ambientDisabled" selected>Disabled</option>
+							<option value="noise" data-i18n="ambientWhite">White Noise</option>
+							<option value="pink" data-i18n="ambientPink">Pink Noise (Warm)</option>
+							<option value="brown" data-i18n="ambientBrown">Brown Noise (Deep)</option>
+							<option value="rain" data-i18n="ambientRain">Gentle Rain</option>
 						</select>
-						<br /><br />
-						If enabled, white noise will be played during focus sessions. Make sure that your browser allows
-						sound from this site.
+						<div class="setting-desc" data-i18n="descAmbient">Synthesized offline via Web Audio API during focus sessions.</div>
+					</div>
+					<div class="setting">
+						<label for="chime-select" data-i18n="lblChime">Completion Chime:</label>
+						<select name="chime" id="chime-select" title="Completion Chime">
+							<option value="bell" data-i18n="chimeBell" selected>Crisp Bell</option>
+							<option value="chime" data-i18n="chimeChime">Soft Chime</option>
+							<option value="chord" data-i18n="chimeChord">Warm Chord</option>
+							<option value="none" data-i18n="chimeNone">None</option>
+						</select>
+						<button type="button" id="preview-chime-btn" class="mini-btn" data-i18n="btnPreviewChime">Test Sound</button>
 					</div>
 				</section>
 				<section class="section">
-					<h2>Autostart</h2>
+					<h2 data-i18n="secAutostart">Autostart</h2>
 					<div class="setting">
-						<label for="auto-start-focus">Focus Rounds:</label>
+						<label for="auto-start-focus" data-i18n="lblAutoFocus">Focus Rounds:</label>
 						<select name="auto-start-focus" id="auto-start-focus" title="Autostart Focus Rounds">
-							<option value="true">Enabled</option>
-							<option value="false">Disabled</option>
+							<option value="true" data-i18n="optEnabled">Enabled</option>
+							<option value="false" data-i18n="optDisabled">Disabled</option>
 						</select>
-						<br /><br />
-						Autostart the focus round whenever a break completes.
+						<div class="setting-desc" data-i18n="descAutoFocus">Automatically start focus when a break completes.</div>
 					</div>
 					<div class="setting">
-						<label for="auto-start-break">Break Rounds:</label>
+						<label for="auto-start-break" data-i18n="lblAutoBreak">Break Rounds:</label>
 						<select name="auto-start-break" id="auto-start-break" title="Autostart Break Rounds">
-							<option value="true">Enabled</option>
-							<option value="false">Disabled</option>
+							<option value="true" data-i18n="optEnabled">Enabled</option>
+							<option value="false" data-i18n="optDisabled">Disabled</option>
 						</select>
-						<br /><br />
-						Autostart the break whenever a focus round completes.
-						<br /></div>
-						These settings do no apply when the timer is paused and the round is manually switched.
+						<div class="setting-desc" data-i18n="descAutoBreak">Automatically start break when a focus round completes.</div>
+						<div class="setting-desc" data-i18n="descAutoNote">Autostart does not trigger when switching rounds manually while paused.</div>
 					</div>
 				</section>
 				<section class="section">
-					<h2>PIP Mode</h2>
+					<h2 data-i18n="secPip">PIP Mode</h2>
 					<div class="setting">
-						<label for="pip-method-select">PIP Method:</label>
+						<label for="pip-method-select" data-i18n="lblPipMethod">PIP Method:</label>
 						<select name="pip-method-select" id="pip-method-select" title="PIP Method">
-							<option value="documentPictureInPicture" selected>Document Picture-In-Picture</option>
-							<option value="canvas">Canvas</option>
+							<option value="documentPictureInPicture" data-i18n="pipDoc" selected>Document Picture-In-Picture</option>
+							<option value="canvas" data-i18n="pipCanvas">Canvas Video PiP</option>
 						</select>
-						<br /><br />
-						PIP mode allows you to keep the timer on top of other windows.
-						<br />
-						Document Picture-In-Picture works on Chromium-based browsers.
-						<br />
-						Canvas PIP mode acts as a fallback for browsers that do not support Document PIP mode.
-						<br />
-						<b>Changing the mode requires a reload to take effect.</b>
+						<div class="setting-desc" data-i18n="descPip">Keep the timer floating above other Windows apps. Changing method reloads on next toggle.</div>
 					</div>
 					<div class="setting">
-						<label for="pip-restore-select">Double-click to restore:</label>
+						<label for="pip-restore-select" data-i18n="lblPipRestore">Double-click to restore:</label>
 						<select name="pip-restore-select" id="pip-restore-select" title="Double-click to restore">
-							<option value="disabled" selected>Disabled</option>
-							<option value="enabled">Enabled</option>
+							<option value="disabled" data-i18n="optDisabled" selected>Disabled</option>
+							<option value="enabled" data-i18n="optEnabled">Enabled</option>
 						</select>
-						<br /><br />
-						Double-clicking the PIP window will restore it to the main window.
-						<br />
-						Disabled by default.
-						<br />
-						Only works with Document PIP mode.
+						<div class="setting-desc" data-i18n="descPipRestore">Double-clicking the floating Document PiP window restores it to the main tab.</div>
 					</div>
 				</section>
 				<section class="section">
-					<h2>Backup and Restore</h2>
-					<button id="create-backup" class="hover-shadow">Create Backup</button>
-					<label for="backup-restore" id="backup-restore-label" class="hover-shadow"
-						><input type="file" accept=".json" id="backup-restore" />Restore Backup</label
-					>
+					<h2 data-i18n="secBackup">Backup, Restore & Export</h2>
+					<div class="backup-actions">
+						<button id="create-backup" class="hover-shadow" data-i18n="btnBackupJson">Export Full Backup (JSON)</button>
+						<label for="backup-restore" id="backup-restore-label" class="hover-shadow">
+							<input type="file" accept=".json" id="backup-restore" />
+							<span data-i18n="btnRestoreJson">Restore / Merge Backup</span>
+						</label>
+						<button id="export-csv-btn" class="hover-shadow" data-i18n="btnExportCsv">Export Focus Records (CSV)</button>
+					</div>
+					<div class="setting-desc" data-i18n="descBackup">Includes tasks, settings, and all focus history. Restoring merges records safely without duplicates.</div>
 				</section>
 				<section class="section">
-					<h2>About Tomodoro</h2>
-					<div id="about-desc">
-						Tomodoro is an open source pomodoro web app with features like offline support and PIP mode.
+					<h2 data-i18n="secShortcuts">Keyboard Shortcuts</h2>
+					<div class="setting-desc" data-i18n="shortcutHint">Space Start/Pause · N Next · R Reset · M Mute · P PiP · F Zen</div>
+				</section>
+				<section class="section">
+					<h2 data-i18n="secAbout">About Tomodoro</h2>
+					<div id="about-desc" data-i18n="descAbout">
+						Tomodoro is a 100% offline-ready open-source Pomodoro studio with PiP mode, ambient noise synthesizer, tasks, and analytics.
 					</div>
 					<a
 						href="https://github.com/lazy-guy/tomodoro"
 						id="github-link"
 						target="_blank"
+						rel="noopener noreferrer"
 						class="button-link hover-shadow"
 					>
 						<img alt="GitHub" src="./GitHub-Mark-64px.png" />
-						View on GitHub
+						<span data-i18n="btnViewGithub">View on GitHub</span>
 					</a>
-					<a href="https://ko-fi.com/Z8Z6E84CZ" target="_blank" id="kofi-link">
-						<img
-							height="36"
-							style="border: 0px; height: 36px"
-							src="https://cdn.ko-fi.com/cdn/kofi2.png?v=3"
-							alt="Buy Me a Coffee at ko-fi.com"
-						/>
-					</a>
-				</section>
-				<section class="section">
-					<h2>About PIP mode</h2>
-					Tomodoro supports Always on Top mode, or Picture-In-Picture mode, right in the browser, without
-					having to install any electron app.<br />
-					PIP mode is supported on Chromium based browsers(Tested on Chrome and Edge).<br />
-					Safari not tested (yet) but might work.<br />
-					On desktop Firefox, PIP button will only make the video visible but will not activate PIP. To switch
-					to PIP mode, right click on the video and select "Watch in Picture-In-Picture".
-					<br /><br /><br />
-					<h2>PIP mode on Chrome for Android</h2>
-					If you are using Chrome for Android, then the PIP button will make the video element visible. In
-					order to switch to PIP mode, make the video fullscreen and then go to your device's homescreen(by
-					pressing home button or using navigation gesture) without exiting fullscreen. PIP Mode get be
-					activated.
 				</section>
 			</div>
 		</div>
 		<div id="statistics" class="scrollbar">
 			<div class="menu-title">
-				Statistics
-				<button id="closestats" class="crossbtn" title="Close Statistics"></button>
+				<span data-i18n="statsTitle">Statistics</span>
+				<button id="closestats" class="crossbtn" title="Close Statistics" data-i18n-title="closeStats"></button>
 			</div>
 			<div class="content">
 				<div class="setting">
-					<h3>Show Statistics of:</h3>
+					<h3 data-i18n="showStatsOf">Show Statistics of:</h3>
 					<div id="filters" class="scrollbar">
 						<label class="task-chip">
 							<input type="checkbox" id="all" checked />
-							<span class="chip-task-name">All Tasks</span>
+							<span class="chip-task-name" data-i18n="allTasks">All Tasks</span>
 						</label>
 					</div>
 				</div>
-				<div class="setting">
-					<label for="stat-time-select">Time Period: </label>
-					<select id="stat-time-select">
-						<option value="0">Today</option>
-						<option value="1">Past Day</option>
-						<option value="7" selected>Past Week</option>
-						<option value="365">Past Year</option>
-						<option value="all">All Time</option>
-					</select>
+				<div class="setting stats-toolbar">
+					<div>
+						<label for="stat-time-select" data-i18n="timePeriod">Time Period:</label>
+						<select id="stat-time-select">
+							<option value="0" data-i18n="periodToday">Today</option>
+							<option value="1" data-i18n="periodDay">Past 24 Hours</option>
+							<option value="7" data-i18n="periodWeek" selected>Past 7 Days</option>
+							<option value="30" data-i18n="periodMonth">Past 30 Days</option>
+							<option value="365" data-i18n="periodYear">Past Year</option>
+							<option value="all" data-i18n="periodAll">All Time</option>
+						</select>
+					</div>
+					<button type="button" id="stat-export-csv" class="mini-btn" data-i18n="btnExportCsv">Export Focus Records (CSV)</button>
 				</div>
-				<br /><br />
-				<h2>Overview</h2>
-				<div id="stat-summary" class="remark">
-					You focused for a total duration of
-					<span id="stat-summary-total"></span>
-					consisting of
-					<span id="stat-summary-rounds"></span>
-					Focus Rounds with an average round duration of
-					<span id="stat-summary-average"></span>
-					<br /><br />
-					Shortest round duration: <span id="stat-summary-shortest"></span>
-					<br />
-					Longest round duration: <span id="stat-summary-longest"></span>
-				</div>
-				<h2>Time Distribution:</h2>
+				<h2 data-i18n="overview">Overview</h2>
+				<div id="stat-summary" class="remark"></div>
+				<h2 data-i18n="timeDist">Time Distribution:</h2>
 				<div id="pie-container">
 					<div id="pie">
-						<svg viewbox="0 0 120 120"></svg>
+						<svg viewBox="0 0 120 120"></svg>
 					</div>
 					<div id="pie-card-container" class="scrollbar"></div>
 				</div>
-				<h2>Time Spent per Task:</h2>
+				<h2 data-i18n="timePerTask">Time Spent per Task:</h2>
 				<div id="timespent" class="stat-chart scrollbar"></div>
-				<br /><br />
-				<h2>Time Spent per 6 Hours:</h2>
+				<h2 data-i18n="timePer6h">Time Spent per 6 Hours:</h2>
 				<div id="timesixhourly" class="stat-chart scrollbar">
 					<div class="task-bar-container">
 						<div class="legend">00:00 - 06:00</div>
 						<div class="bar-container">
-							<div class="bar" id="hourly-0-6">
-								<div class="stat-value">21:11</div>
-							</div>
+							<div class="bar" id="hourly-0-6"><div class="stat-value">00:00</div></div>
 						</div>
 					</div>
 					<div class="task-bar-container">
 						<div class="legend">06:00 - 12:00</div>
 						<div class="bar-container">
-							<div class="bar" id="hourly-6-12">
-								<div class="stat-value">21:11</div>
-							</div>
+							<div class="bar" id="hourly-6-12"><div class="stat-value">00:00</div></div>
 						</div>
 					</div>
 					<div class="task-bar-container">
 						<div class="legend">12:00 - 18:00</div>
 						<div class="bar-container">
-							<div class="bar" id="hourly-12-18">
-								<div class="stat-value">21:11</div>
-							</div>
+							<div class="bar" id="hourly-12-18"><div class="stat-value">00:00</div></div>
 						</div>
 					</div>
 					<div class="task-bar-container">
 						<div class="legend">18:00 - 24:00</div>
 						<div class="bar-container">
-							<div class="bar" id="hourly-18-24">
-								<div class="stat-value">21:11</div>
-							</div>
+							<div class="bar" id="hourly-18-24"><div class="stat-value">00:00</div></div>
 						</div>
 					</div>
 				</div>
 				<div id="remark-hourly" class="remark">
-					You were most productive between <span class="remark-value"></span>
+					<span class="remark-prefix" data-i18n="mostProdBetween">You were most productive between </span><span class="remark-value"></span>
 				</div>
-				<h2>Time Spent per Day:</h2>
+				<h2 data-i18n="timePerDay">Time Spent per Day:</h2>
 				<div id="timedaily" class="stat-chart scrollbar">
-					<div class="task-bar-container">
-						<div class="legend">Monday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-monday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Tuesday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-tuesday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Wednesday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-wednesday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Thursday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-thursday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Friday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-friday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Saturday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-saturday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">Sunday</div>
-						<div class="bar-container">
-							<div class="bar" id="day-sunday">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="1">Monday</div><div class="bar-container"><div class="bar" id="day-monday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="2">Tuesday</div><div class="bar-container"><div class="bar" id="day-tuesday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="3">Wednesday</div><div class="bar-container"><div class="bar" id="day-wednesday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="4">Thursday</div><div class="bar-container"><div class="bar" id="day-thursday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="5">Friday</div><div class="bar-container"><div class="bar" id="day-friday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="6">Saturday</div><div class="bar-container"><div class="bar" id="day-saturday"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-day-idx="0">Sunday</div><div class="bar-container"><div class="bar" id="day-sunday"><div class="stat-value">00:00</div></div></div></div>
 				</div>
 				<div id="remark-daily" class="remark">
-					You were most productive on <span class="remark-value"></span>
+					<span class="remark-prefix" data-i18n="mostProdOn">You were most productive on </span><span class="remark-value"></span>
 				</div>
-				<h2>Time Spent per Month:</h2>
+				<h2 data-i18n="timePerMonth">Time Spent per Month:</h2>
 				<div id="timemonthly" class="stat-chart scrollbar">
-					<div class="task-bar-container">
-						<div class="legend">January</div>
-						<div class="bar-container">
-							<div class="bar" id="month-january">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">February</div>
-						<div class="bar-container">
-							<div class="bar" id="month-february">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">March</div>
-						<div class="bar-container">
-							<div class="bar" id="month-march">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">April</div>
-						<div class="bar-container">
-							<div class="bar" id="month-april">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">May</div>
-						<div class="bar-container">
-							<div class="bar" id="month-may">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">June</div>
-						<div class="bar-container">
-							<div class="bar" id="month-june">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">July</div>
-						<div class="bar-container">
-							<div class="bar" id="month-july">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">August</div>
-						<div class="bar-container">
-							<div class="bar" id="month-august">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">September</div>
-						<div class="bar-container">
-							<div class="bar" id="month-september">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">October</div>
-						<div class="bar-container">
-							<div class="bar" id="month-october">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">November</div>
-						<div class="bar-container">
-							<div class="bar" id="month-november">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
-					<div class="task-bar-container">
-						<div class="legend">December</div>
-						<div class="bar-container">
-							<div class="bar" id="month-december">
-								<div class="stat-value">21:11</div>
-							</div>
-						</div>
-					</div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="0">January</div><div class="bar-container"><div class="bar" id="month-january"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="1">February</div><div class="bar-container"><div class="bar" id="month-february"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="2">March</div><div class="bar-container"><div class="bar" id="month-march"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="3">April</div><div class="bar-container"><div class="bar" id="month-april"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="4">May</div><div class="bar-container"><div class="bar" id="month-may"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="5">June</div><div class="bar-container"><div class="bar" id="month-june"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="6">July</div><div class="bar-container"><div class="bar" id="month-july"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="7">August</div><div class="bar-container"><div class="bar" id="month-august"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="8">September</div><div class="bar-container"><div class="bar" id="month-september"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="9">October</div><div class="bar-container"><div class="bar" id="month-october"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="10">November</div><div class="bar-container"><div class="bar" id="month-november"><div class="stat-value">00:00</div></div></div></div>
+					<div class="task-bar-container"><div class="legend" data-month-idx="11">December</div><div class="bar-container"><div class="bar" id="month-december"><div class="stat-value">00:00</div></div></div></div>
 				</div>
 				<div id="remark-monthly" class="remark">
-					You were most productive in <span class="remark-value"></span>
+					<span class="remark-prefix" data-i18n="mostProdIn">You were most productive in </span><span class="remark-value"></span>
 				</div>
 				<details id="stat-details">
-					<summary><h2>Focus Round Records</h2></summary>
+					<summary><h2 data-i18n="roundRecords">Focus Round Records</h2></summary>
 					<div id="round-entries"></div>
 				</details>
 			</div>
 		</div>
 		<div id="managetasks" class="scrollbar">
 			<div class="menu-title">
-				Tasks
-				<button id="closetasks" class="crossbtn" title="Return to main screen"></button>
+				<span data-i18n="tasksTitle">Tasks</span>
+				<button id="closetasks" class="crossbtn" title="Return to main screen" data-i18n-title="closeStats"></button>
 			</div>
 			<div class="content">
-				<h2>Your Tasks</h2>
-				Here you can manage your tasks.
-				<br /><br />
+				<h2 data-i18n="yourTasks">Your Tasks</h2>
+				<p class="setting-desc" data-i18n="tasksDesc">Create, rename, reorder, or switch tasks. Focus time is tracked per task.</p>
 				<div id="task-container"></div>
 				<form id="newtask" class="task">
 					<input
 						id="new-task-name"
 						name="taskname"
 						type="text"
-						min="1"
-						maxlength="25"
-						placeholder="Add New Task"
+						maxlength="40"
+						placeholder="Add New Task..."
+						data-i18n-placeholder="newTaskPlaceholder"
 					/>
 					<button type="submit" title="Create new task" class="crossbtn" id="new-task-btn"></button>
 				</form>
@@ -564,40 +434,41 @@
 		</div>
 		<div id="firstload">
 			<div id="firstloadcontent">
-				<h2>Welcome to Tomodoro!</h2>
-				Tomodoro is an open source pomodoro web app with cool features like PIP Mode, white noise, tasks,
-				statistics and offline support.
-				<br /><br /><br />
-				<h2>What's New</h2>
+				<h2 data-i18n="welcomeTitle">Welcome to Tomodoro!</h2>
+				<p data-i18n="welcomeIntro">
+					A 100% offline Pomodoro focus studio with floating PiP mode, ambient soundscapes, task tracking, and rich analytics.
+				</p>
+				<br />
+				<h2 data-i18n="whatsNewTitle">Studio Highlights</h2>
 				<ul id="new-list">
 					<li>
-						<h3>Tasks & Statistics</h3>
-						<div class="whats-new-desc">
-							You can now create tasks and track the time spent focusing on these tasks. All the data is
-							stored in your browser.
+						<h3 data-i18n="feat1Title">Ambient Soundscapes & Chimes</h3>
+						<div class="whats-new-desc" data-i18n="feat1Desc">
+							Switch between White, Pink, Brown noise or Gentle Rain, plus completion chimes — 100% synthesized offline.
 						</div>
 					</li>
 					<li>
-						<h3>White Noise</h3>
-						<div class="whats-new-desc">You can now listen to white noise during focus rounds.</div>
+						<h3 data-i18n="feat2Title">Bilingual & Windows Friendly</h3>
+						<div class="whats-new-desc" data-i18n="feat2Desc">
+							Full English / 简体中文 UI, daily goal & streak tracking, Excel BOM CSV export, and full JSON backup merging.
+						</div>
+					</li>
+					<li>
+						<h3 data-i18n="feat3Title">Always-on-Top PiP Mode</h3>
+						<div class="whats-new-desc" data-i18n="feat3Desc">
+							Pop the timer out into a floating always-on-top window via Document PiP or Canvas Video PiP in Edge/Chrome/Firefox.
+						</div>
 					</li>
 				</ul>
-				<br /><br />
-				<h2>About PIP mode</h2>
-				Tomodoro supports Always on Top mode, or Picture-In-Picture mode, right in the browser, without having
-				to install any electron app.<br />
-				PIP mode is supported on Chromium based browsers(Tested on Chrome and Edge).<br />
-				Safari not tested (yet) but might work.<br />
-				On desktop Firefox, PIP button will only make the video visible but will not activate PIP. To switch to
-				PIP mode, right click on the video and select "Watch in Picture-In-Picture".
-				<br /><br /><br />
-				<h2>PIP mode on Chrome for Android</h2>
-				If you are using Chrome for Android, then the PIP button will make the video element visible. In order
-				to switch to PIP mode, make the video fullscreen and then go to your device's homescreen(by pressing
-				home button or using navigation gesture) without exiting fullscreen. PIP Mode get be activated.
 			</div>
-			<button id="closeintro" class="hover-shadow">Let's Get Started!</button>
+			<button id="closeintro" class="hover-shadow" data-i18n="btnGetStarted">Let's Get Started!</button>
 		</div>
+		<div id="toast" role="status" aria-live="polite"></div>
+		<script src="./js/i18n.js"></script>
+		<script src="./js/timer-core.js"></script>
+		<script src="./js/stats-core.js"></script>
+		<script src="./js/themes.js"></script>
+		<script src="./js/ambient-audio.js"></script>
 		<script src="./index.js"></script>
 	</body>
 </html>

@@ -1,4 +1,4 @@
-const cacheName = "clock";
+const cacheName = "tomodoro-v2";
 const contentToCache = [
 	"./",
 	"./index.html",
@@ -6,6 +6,11 @@ const contentToCache = [
 	"./index.js",
 	"./worker.js",
 	"./sw.js",
+	"./js/i18n.js",
+	"./js/timer-core.js",
+	"./js/stats-core.js",
+	"./js/themes.js",
+	"./js/ambient-audio.js",
 	"./icons/icon192.png",
 	"./icons/icon512.png",
 	"./icons/maskable192.png",
@@ -17,24 +22,40 @@ const contentToCache = [
 ];
 
 self.addEventListener("install", (e) => {
-	console.log("Service Worker installed");
+	self.skipWaiting();
 	e.waitUntil(
 		(async () => {
 			const cache = await caches.open(cacheName);
-			await cache.addAll(contentToCache).catch(err => console.log(err));
+			await cache.addAll(contentToCache).catch((err) => console.log(err));
+		})()
+	);
+});
+
+self.addEventListener("activate", (e) => {
+	e.waitUntil(
+		(async () => {
+			const keys = await caches.keys();
+			await Promise.all(
+				keys.filter((k) => k !== cacheName).map((k) => caches.delete(k))
+			);
+			await self.clients.claim();
 		})()
 	);
 });
 
 self.addEventListener("fetch", function (event) {
-	event.respondWith(fetch(event.request).then((res) => {
-		let response = res.clone();
-        caches.open(cacheName).then((cache) => {
-          cache.put(event.request, response);
-        });
-		return res
-	}).catch((err) => {
-		return caches.match(event.request)
-	})
+	if (event.request.method !== "GET") return;
+	event.respondWith(
+		fetch(event.request)
+			.then((res) => {
+				if (res && res.ok) {
+					const response = res.clone();
+					caches.open(cacheName).then((cache) => {
+						cache.put(event.request, response);
+					});
+				}
+				return res;
+			})
+			.catch(() => caches.match(event.request))
 	);
 });
